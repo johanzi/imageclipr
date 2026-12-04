@@ -121,7 +121,7 @@ insert_image_code <- function() {
     stop("Please save the file before pasting an image.")
   }
   
-  file_path <- gsub("^~", Sys.getenv("HOME"), file_path)
+  file_path <- normalizePath(file_path, winslash = "/", mustWork = TRUE)
   
   # Create images directory
   image_dir <- file.path(dirname(file_path), "images")
