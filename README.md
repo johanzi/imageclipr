@@ -1,51 +1,60 @@
 ## imageclipr
-[![CRAN version](http://www.r-pkg.org/badges/version/imageclipr)](https://cran.r-project.org/package=imageclipr)
 
 RStudio Addin: Copy images from clipboard into RMarkdown .Rmd files.
 
-![Usage of imageclipr](usage.gif)
+I modified the original (https://github.com/Toniiiio/imageclipr) so that the images are created in a subdirectory `images` so that the Markdown is not swarmed by images files. I also changed the default name of the files to a shorter name `img_[running number].png`.
 
 ## Installation
-`devtools::install_github('Timag/imageclipr')`
+
+`devtools::install_github('johanzi/imageclipr')`
 
 ## Dependencies
+
 R packages `library(rstudioapi)`,  (`library(rmarkdown)` for markdown files)
 
 For linux [xclip](https://github.com/astrand/xclip) is required.
 For debian, ubuntu,... install it with:
+
 ```
 sudo apt-get install xclip 
 ```
 
-## Open issues
-- can not: 
-
--- copy and paste image and text together
-
--- copy and paste an image by copying the file in the explorer
-
 ## Technical walkthrough
+
 (highlevel): https://stackoverflow.com/questions/55541345/copy-and-paste-an-image-from-clipboard-to-rmarkdown-rmd-code
-
-
 
 ## Usage
 
 ### Select the addin
 
-Note: You will see "Paste Img to Rmd file" instead of "Insert Image".
-
-![Addin selection](clipboardImage_5.png)
+![](images/img_1.png)
 
 ### Adding a keyboard shortcut (Recommended)
+
 In RStudio go to Tools - Modify Keyboard Shortcuts...
 
-Note: You will see "Paste Img to Rmd file" instead of "Insert Image".
+![](images/img_2.png)
+
+Working on Windows, the best combo is the Win+Shift+S to make a snapshot and Ctrl+B to integrate the snapshot in your markdown.
+
+If you are too lazy to create a specific keyboard to "Paste Image to Rmd file", the combo Ctrl+Shit+P is giving you access to all Addins commands and then you can start writing "Paste" to find the "Paste Image to Rmd file" command. Most used command will appear on the top so it should be two clicks away on the next iteration.
+
+# To do
+
+- Add a addin that cleans up the `images/` directory of all images that are not in the markdown.
+- Check if my modifications are working on Linux (tested only on Windows so far)
 
 
-![Find Shortcuts](clipboardImage_1.png)
+# Authors
 
-![Modify Shortcuts](clipboardImage_2.png)
+Original author:
+* **Tonio Liebrand** - [Toniiiio](https://github.com/Toniiiio)
+
+Updates in this fork
+* **Johan Zicola** - [johanzi](https://github.com/johanzi)
 
 
-(This project is part of my life long application to RStudio :))
+# License
+
+This project is licensed under a not so well defined licence - see the [LICENSE](LICENSE) file for details
+
