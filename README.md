@@ -39,6 +39,9 @@ Working on Windows, the best combo is the Win+Shift+S to make a snapshot and Ctr
 
 If you are too lazy to create a specific keyboard to "Paste Image to Rmd file", the combo Ctrl+Shit+P is giving you access to all Addins commands and then you can start writing "Paste" to find the "Paste Image to Rmd file" command. Most used command will appear on the top so it should be two clicks away on the next iteration.
 
+![](images/img_4.png)
+
+
 # To do
 
 - Add a addin that cleans up the `images/` directory of all images that are not in the markdown.
