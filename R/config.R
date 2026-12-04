@@ -6,7 +6,7 @@ rmd_img_code <- 'function(img_file_name) paste0("\\begin{figure}
 \\end{figure}")'
 
 nwcd <- data.frame(
-  simple = 'function(img_file_name) paste0("![Plot title. ](", img_file_name,")")',
+  simple = 'function(img_file_name) paste0("![](", img_file_name,")")',
   include_graphics = rmd_img_code,
   stringsAsFactors = FALSE # for R < 4.0.0
 )

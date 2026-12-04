@@ -1,5 +1,5 @@
 imageclipr_env <- new.env(parent = emptyenv())
-imageclipr_env$newCode <- function(img_file_name) paste0("![Plot title. ](", img_file_name, ")")
+imageclipr_env$newCode <- function(img_file_name) paste0("![](", img_file_name, ")")
 
 #' Saving the clipboard image to disk
 #'
@@ -8,7 +8,7 @@ imageclipr_env$newCode <- function(img_file_name) paste0("![Plot title. ](", img
 #' @param file_name The image from the clipboard has to be saved to disk. file_name is the name of the image when saving it to disk.
 #' @param dir The image from the clipboard has to be saved to disk. dir is the directory to save the image in. By default it is the current working directory.
 #'
-save_clipboard_image <- function(file_name, dir = getwd()) {
+save_clipboard_image <- function(file_name, dir = paste0(getwd(),"/images")) {
 
   file_path <- file.path(dir, file_name)
   if (file.exists(file_path)){
@@ -63,10 +63,7 @@ save_clipboard_image <- function(file_name, dir = getwd()) {
   if (!file.exists(file_path) | file.size(file_path) == 0) {
     stop("Clipboard data is not an image.")
   }
-
-
 }
-
 
 #' Create a valid, unique file name.
 #'
@@ -77,25 +74,23 @@ save_clipboard_image <- function(file_name, dir = getwd()) {
 #'
 #' @return An unique name for the image for the given path
 create_valid_file_name <- function(file_path, file_type = ".png") {
-
+  
   dir_path <- dirname(file_path)
-  file_name_id <- paste0(gsub(paste0("\\.", tools::file_ext(file_path)), "", basename(file_path)), "_insertimage_")
-
+  
+  # Find existing images named img_NUMBER.png
   file_names <- list.files(dir_path)
-
-  idx <- grep(file_name_id, file_names)
-  candidates <- strsplit(file_names[idx], file_name_id)
-
-  if (!length(candidates)) {
+  
+  pattern <- "^img_([0-9]+)\\.png$"
+  matches <- grep(pattern, file_names, value = TRUE)
+  
+  if (!length(matches)) {
     img_nr <- 1
   } else {
-    nrs <- sapply(candidates, function(cand) {
-      # refactor;2;4;what if other types of names -kopie...
-      as.numeric(strsplit(cand[2], "[.]")[[1]][1])
-    })
+    nrs <- as.numeric(sub(pattern, "\\1", matches))
     img_nr <- max(nrs) + 1
   }
-  return(paste0(file_name_id, img_nr, file_type))
+  
+  return(paste0("img_", img_nr, file_type))
 }
 
 
@@ -112,24 +107,47 @@ create_valid_file_name <- function(file_path, file_type = ".png") {
 #' The image can only be inserted in the source editor not in the console nor the terminal.
 #'
 insert_image_code <- function() {
-
+  
   doc_id <- rstudioapi::getActiveDocumentContext()$id
-  if (doc_id %in% c("#console", "#terminal")){
-    stop("You can`t insert an image in the console nor in the terminal. Please select a line in the source editor.")
+  
+  if (doc_id %in% c("#console", "#terminal")) {
+    stop("You can't insert an image in the console nor in the terminal.")
   }
-
+  
   file_path <- rstudioapi::getActiveDocumentContext()$path
-  if (!nchar(file_path)){
+  
+  if (!nchar(file_path)) {
     stop("Please save the file before pasting an image.")
   }
-
-  # if the first is tilde, then the python code breaks. Let's replace this using Sys.getenv
+  
   file_path <- gsub("^~", Sys.getenv("HOME"), file_path)
-  img_file_name <- create_valid_file_name(file_path, file_type = ".png")
-
-  # refactor;3;3;get file ending
-  save_clipboard_image(img_file_name, dir = dirname(file_path))
+  
+  # Create images directory
+  image_dir <- file.path(dirname(file_path), "images")
+  
+  if (!dir.exists(image_dir)) {
+    dir.create(image_dir, recursive = TRUE)
+  }
+  
+  # Generate image filename
+  img_file_name <- create_valid_file_name(
+    file.path(image_dir, "img"),
+    file_type = ".png"
+  )
+  
+  # Save clipboard image
+  save_clipboard_image(img_file_name, dir = image_dir)
+  
+  # Insert Markdown code
   position <- rstudioapi::getActiveDocumentContext()$selection[[1]]$range$start
+  
   code_to_insert <- imageclipr_env$newCode
-  rstudioapi::insertText(position, code_to_insert(img_file_name), id = doc_id)
+  
+  rstudioapi::insertText(
+    position,
+    code_to_insert(file.path("images", img_file_name)),
+    id = doc_id
+  )
 }
+
+
