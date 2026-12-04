@@ -3,7 +3,3 @@ Description: Insert Image from Clipboard
 Binding: insert_image_code
 Interactive: false
 
-Name: Configuration
-Description: Configure which code to insert
-Binding: config
-Interactive: true

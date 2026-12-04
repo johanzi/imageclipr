@@ -1,5 +1,6 @@
-imageclipr_env <- new.env(parent = emptyenv())
-imageclipr_env$newCode <- function(img_file_name) paste0("![](", img_file_name, ")")
+insert_image_markdown <- function(img_file_name) {
+  paste0("![](", img_file_name, ")")
+}
 
 #' Saving the clipboard image to disk
 #'
@@ -141,11 +142,9 @@ insert_image_code <- function() {
   # Insert Markdown code
   position <- rstudioapi::getActiveDocumentContext()$selection[[1]]$range$start
   
-  code_to_insert <- imageclipr_env$newCode
-  
   rstudioapi::insertText(
     position,
-    code_to_insert(file.path("images", img_file_name)),
+    insert_image_markdown(file.path("images", img_file_name)),
     id = doc_id
   )
 }
