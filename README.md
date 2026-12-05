@@ -45,7 +45,7 @@ If you are too lazy to create a specific keyboard to "Paste Image to Rmd file", 
 # To do
 
 - Add a addin that cleans up the `images/` directory of all images that are not in the markdown.
-- Check if my modifications are working on Linux (tested only on Windows so far)
+- Check if my modifications are working on Linux (tested only on Windows so far) => Done, works fine but need to install xclip first
 
 
 # Authors
