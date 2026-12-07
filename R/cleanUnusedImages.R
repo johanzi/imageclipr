@@ -92,7 +92,7 @@ clean_unused_images <- function() {
   )
 
   # Report result
-  rstudioapi::showMessage(
+  rstudioapi::showDialog(
     "Clean unused images",
     paste(
       sum(deleted),

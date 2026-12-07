@@ -48,6 +48,15 @@ I added a addin function to remove the images in `images/` that are not in the m
 
 ![](images/img_5.png)
 
+If some images are present in `/images` but not in the markdown, a confirmation message will show up:
+
+![](images/img_7.png)
+
+If no images are unusued, the following pop-up message will show up:
+
+![](images/img_6.png)
+
+
 # To do
 
 - Add a addin that cleans up the `images/` directory of all images that are not in the markdown. => Done, tested on Windows but still not on Linux
