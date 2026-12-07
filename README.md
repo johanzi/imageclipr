@@ -42,9 +42,15 @@ If you are too lazy to create a specific keyboard to "Paste Image to Rmd file", 
 ![](images/img_4.png)
 
 
+# Clean up unused images
+
+I added a addin function to remove the images in `images/` that are not in the markdown. One needs to open the Addins icon and click on `Clean unused images`. A prompt will appear to ask for confirmation before deletion.
+
+![](images/img_5.png)
+
 # To do
 
-- Add a addin that cleans up the `images/` directory of all images that are not in the markdown.
+- Add a addin that cleans up the `images/` directory of all images that are not in the markdown. => Done, tested on Windows but still not on Linux
 - Check if my modifications are working on Linux (tested only on Windows so far) => Done, works fine but need to install xclip first
 
 
