@@ -1,5 +1,3 @@
 exportPattern("^[[:alpha:]]+")
 import(rstudioapi)
-import(shiny)
 import(miniUI)
-import(shinyjs)

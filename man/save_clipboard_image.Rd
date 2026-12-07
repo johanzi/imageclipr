@@ -4,7 +4,7 @@
 \alias{save_clipboard_image}
 \title{Saving the clipboard image to disk}
 \usage{
-save_clipboard_image(file_name, dir = getwd())
+save_clipboard_image(file_name, dir = paste0(getwd(), "/images"))
 }
 \arguments{
 \item{file_name}{The image from the clipboard has to be saved to disk. file_name is the name of the image when saving it to disk.}

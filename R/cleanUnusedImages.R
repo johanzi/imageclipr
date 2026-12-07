@@ -59,7 +59,7 @@ clean_unused_images <- function() {
 
   # Nothing to clean
   if (length(unused_images) == 0) {
-    rstudioapi::showMessage(
+    rstudioapi::showDialog(
       "Clean unused images",
       "All images are referenced in the R Markdown document."
     )
