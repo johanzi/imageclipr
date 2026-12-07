@@ -7,7 +7,7 @@ insert_image_markdown <- function(img_file_name) {
 #'The image from the clipboard has to be saved to disk. Mac, Linux and Windows are supported. For Windows Powershell is used. For Linux xclip is required.
 #'
 #' @param file_name The image from the clipboard has to be saved to disk. file_name is the name of the image when saving it to disk.
-#' @param dir The image from the clipboard has to be saved to disk. dir is the directory to save the image in. By default it is the current working directory.
+#' @param dir The image from the clipboard has to be saved to disk. dir is the directory to save the image in. By default it is the folder images/ in the current working directory.
 #'
 save_clipboard_image <- function(file_name, dir = paste0(getwd(),"/images")) {
 

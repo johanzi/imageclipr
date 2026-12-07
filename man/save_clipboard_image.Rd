@@ -9,7 +9,7 @@ save_clipboard_image(file_name, dir = paste0(getwd(), "/images"))
 \arguments{
 \item{file_name}{The image from the clipboard has to be saved to disk. file_name is the name of the image when saving it to disk.}
 
-\item{dir}{The image from the clipboard has to be saved to disk. dir is the directory to save the image in. By default it is the current working directory.}
+\item{dir}{The image from the clipboard has to be saved to disk. dir is the directory to save the image in. By default it is the folder images/ in the current working directory.}
 }
 \description{
 The image from the clipboard has to be saved to disk. Mac, Linux and Windows are supported. For Windows Powershell is used. For Linux xclip is required.
