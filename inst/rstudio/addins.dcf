@@ -3,3 +3,8 @@ Description: Insert Image from Clipboard
 Binding: insert_image_code
 Interactive: false
 
+Name: Clean unused images
+Description: Remove images not referenced in the R Markdown document
+Binding: clean_unused_images
+Interactive: true
+
